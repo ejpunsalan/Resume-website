@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+	<h1> Multiplication </h1>
+<input type="number" id="num" placeholder="Input any number">
+<br><br>
+<button type="button" onclick="generate()">Generate</button>
+<p id="result"></p>
+
+<script>
+	function generate()
+	{
+		let a2 = Number(document.getElementById("num").value);
+
+		let x = 1;
+		while(x <= 10)
+		{
+		document.getElementById("result").innerHTML += x + " Multiply by " + a2 + " = " + (x*a2) + "<br>";
+		x++;
+		}
+	}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+	<h2>Check whether a given year is a leap year or not</h2>
+<input type="number" id="num" placeholder="Enter year">
+<br><br>
+<button type="button" onclick="calcu()">Check</button>
+<p id="result"></p>
+
+<script>
+function calcu()
+{
+let techpro = Number(document.getElementById("num").value);
+
+	if(techpro == "" || techpro <= 0)
+	{
+	document.getElementById("result").innerHTML = "Please enter a valid year";
+	}
+	else if ( (techpro % 400 == 0) || (techpro % 4 == 0 && techpro % 100 == 0))
+	{
+	document.getElementById("result").innerHTML = techpro + " is a Leap year";
+	}
+	else
+	{
+	document.getElementById("result").innerHTML = techpro + " is not a leap year";
+	}
+
+}
+</script>
+
+</body>
+</html>

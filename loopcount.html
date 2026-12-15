@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+	<h2> DO WHILE LOOP - COUNT from 1 to 10</h2>
+	<button type="button" onclick="generate()">Generate</button>
+	<p id="result"></p>
+
+<script>
+	function generate()
+	{
+		let x = 1; 
+
+		do
+		{
+		document.getElementById("result").innerHTML += x + " ";
+		x++; 
+		}
+		while(x <= 10) 
+	}
+</script>
+</body>
+</html>

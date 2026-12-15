@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+	<h2> Count 10 to 1 </h2>
+	<button type="button" onclick="generate()">Generate</button>
+	<p id="result"></p>
+
+<script>
+	function generate()
+	{
+		let x = 10;
+		while(x >= 1)
+		{
+		document.getElementById("result").innerHTML += x + " ";
+		x--;
+		}
+
+	}
+	
+</script>
+</body>
+</html>

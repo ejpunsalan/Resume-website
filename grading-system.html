@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Grading System</title>
+</head>
+
+<body>
+
+<form>
+
+<h1>STUDENT GRADING SYSTEM</h1>
+
+<h3>Student Name</h3>
+<input type="text" id="Sname" placeholder="Enter Name Here">
+
+<h3>Select Grading Period</h3>
+<input type="radio" name="GradingPeriod" value="Prelim">Prelim
+<input type="radio" name="GradingPeriod" value="Medium">Medium
+<input type="radio" name="GradingPeriod" value="Final">Final
+
+<h3>Subject Grading</h3>
+
+<p>Mathematics</p>
+<input type="number" id="Mathematics">
+
+<p>English</p>
+<input type="number" id="English">
+
+<p>Science</p>
+<input type="number" id="Science">
+
+<p>Filipino</p>
+<input type="number" id="Filipino">
+
+<p>Programming</p>
+<input type="number" id="Programming">
+
+<br><br>
+
+<button type="button" onclick="Submit()">Calculate Grade</button>
+
+<br><br>
+
+<button type="reset" onclick="Remove()">Clear</button>
+
+</form>
+
+<div id="result"></div>
+
+<script>
+
+function Submit() {
+
+let name = document.getElementById("Sname").value;
+
+let math = document.getElementById("Mathematics").value;
+let english = document.getElementById("English").value;
+let science = document.getElementById("Science").value;
+let filipino = document.getElementById("Filipino").value;
+let programming = document.getElementById("Programming").value;
+
+let period = document.querySelector('input[name="GradingPeriod"]:checked');
+
+if (name == "" || math == "" || english == "" || science == "" || filipino == "" || programming == "" || period == null) {
+
+    alert("Please complete all information!");
+
+}
+
+else if (
+Number(math) < 1 || Number(math) > 100 ||
+Number(english) < 1 || Number(english) > 100 ||
+Number(science) < 1 || Number(science) > 100 ||
+Number(filipino) < 1 || Number(filipino) > 100 ||
+Number(programming) < 1 || Number(programming) > 100
+) {
+
+    alert("Grades must be between 1 and 100!");
+
+}
+
+else {
+
+    let total = Number(math) + Number(english) +
+    Number(science) + Number(filipino) +
+    Number(programming);
+
+    let average = total / 5;
+
+    let remarks;
+    let point;
+
+    if (average >= 95) {
+        remarks = "Excellent";
+    }
+    else if (average >= 90) {
+        remarks = "Very Good";
+    }
+    else if (average >= 85) {
+        remarks = "Good";
+    }
+    else if (average >= 75) {
+        remarks = "Passed";
+    }
+    else {
+        remarks = "Failed";
+    }
+
+    if (average >= 97) {
+        point = "1.00";
+    }
+    else if (average >= 94) {
+        point = "1.25";
+    }
+    else if (average >= 91) {
+        point = "1.50";
+    }
+    else if (average >= 88) {
+        point = "1.75";
+    }
+    else if (average >= 85) {
+        point = "2.00";
+    }
+    else if (average >= 82) {
+        point = "2.25";
+    }
+    else if (average >= 79) {
+        point = "2.50";
+    }
+    else if (average >= 76) {
+        point = "2.75";
+    }
+    else if (average >= 75) {
+        point = "3.00";
+    }
+    else {
+        point = "5.00";
+    }
+
+    document.getElementById("result").innerHTML =
+
+    "<h2>STUDENT RESULT</h2>" +
+
+    "<p>Student Name: " + name + "</p>" +
+    "<p>Grading Period: " + period.value + "</p>" +
+
+    "<table border='1'>" +
+
+    "<tr>" +
+    "<th>Subject</th>" +
+    "<th>Grade</th>" +
+    "</tr>" +
+
+    "<tr><td>Mathematics</td><td>" + math + "</td></tr>" +
+    "<tr><td>English</td><td>" + english + "</td></tr>" +
+    "<tr><td>Science</td><td>" + science + "</td></tr>" +
+    "<tr><td>Filipino</td><td>" + filipino + "</td></tr>" +
+    "<tr><td>Programming</td><td>" + programming + "</td></tr>" +
+
+    "</table>" +
+
+    "<br>" +
+
+    "<p>Total Grade: " + total + "</p>" +
+    "<p>General Average: " + average.toFixed(2) + "</p>" +
+    "<p>Point Equivalent: " + point + "</p>" +
+    "<p>Remarks: " + remarks + "</p>";
+
+}
+
+}
+
+function Remove() {
+    document.getElementById("result").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>
